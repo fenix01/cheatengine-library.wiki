@@ -1,0 +1,39 @@
+This page will give you a description of each function provided by the cheatengine-library
+
+=====void iGetProcessList(String processes);=====
+Get a list of all running processes
+
+'''parameters :''' 
+# the list is passed by parameter
+----
+=====void iOpenProcess(String pid);=====
+Open a process specified by pid and empty the virtual cheat table
+
+'''parameters :''' 
+# a processus id : an hexadecimal number on 8 digits
+----
+=====void iResetScripts(String pid);=====
+Empty the virtual cheat table
+
+'''parameters :'''
+----
+=====void iAddScript(String name, String script);=====
+Add a script to the virtual cheat table
+
+'''parameters :'''
+# the script name
+# the asm script
+----
+=====void iRemoveScript(int index);=====
+Remove a script from the virtual cheat engine table. Index starts from 0.
+
+'''parameters :'''
+# the script index
+----
+=====void iActivateScript(int index, boolean activate);=====
+Activate a script by index.
+
+'''parameters :'''
+# the script index
+# put true to activate the script and false to desactivate
+----
