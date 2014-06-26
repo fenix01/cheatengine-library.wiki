@@ -2,7 +2,7 @@ This page will give you a description of each function provided by the cheatengi
 
 ====Process api====
 
-=====void iGetProcessList(String processes);=====
+=====void iGetProcessList(out String processes);=====
 Get a list of all running processes
 
 '''parameters :''' 
@@ -41,4 +41,16 @@ Activate a script by index.
 '''parameters :'''
 # the script index
 # put true to activate the script and false to desactivate
+----
+
+=====void iProcessAddress(string address, TVariableType vartype, boolean showashexadecimal, boolean showassigned, int bytesize, out String pvalue);=====
+Read the address and display the value it points to.
+
+'''parameters :'''
+# the address with format $XXXXXXXXXXXXXXXX
+# variable type. Refer to the TVariableType structure
+# display the value in hexadecimal
+# display the value as signed
+# bytesize, don't know
+# the return value
 ----
