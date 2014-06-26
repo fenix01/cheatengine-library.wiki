@@ -71,3 +71,46 @@ Read the value of the address added to virtual table at the specified index.
 # return value
 ----
 
+====Memory scanner api====
+
+=====void IInitMemoryScanner();=====
+Init the memory scanner. Must be called only once.
+
+'''parameters :'''
+----
+
+=====void IDeinitMemoryScanner();=====
+Deinit the memory scanner. Must be called only once.
+
+'''parameters :'''
+----
+
+=====int64 ICountAddressesFound();=====
+Return the count addresses found.
+
+'''parameters :'''
+----
+
+=====void IRegisterScanDoneCallback(fun : TOnScanDoneCallback);=====
+Take a pointer function in parameter and the callback function is called after a scan done.
+
+'''parameters :'''
+----
+
+=====void IInitializeFoundList();=====
+Initialize the foundlist. Should be called only once and after the OnScanDone callback.
+
+'''parameters :'''
+----
+
+=====void IGetAddress(int index, out String address, out String value);=====
+Read an address from the found list. The foundlist is buffered with pages of 1024 addresses.
+So, when you specify the index, you load a page from index-511, to index+512.
+
+'''parameters :'''
+# the index
+# returned address
+# returned value
+----
+
+
