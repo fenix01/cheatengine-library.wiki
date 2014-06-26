@@ -1,5 +1,7 @@
 This page will give you a description of each function provided by the cheatengine-library
 
+====Process api====
+
 =====void iGetProcessList(String processes);=====
 Get a list of all running processes
 
