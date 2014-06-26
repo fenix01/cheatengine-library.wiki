@@ -14,6 +14,9 @@ Open a process specified by pid and empty the virtual cheat table
 '''parameters :''' 
 # a processus id : an hexadecimal number on 8 digits
 ----
+
+====Virtual table api====
+
 =====void iResetScripts(String pid);=====
 Empty the virtual cheat table
 
