@@ -54,3 +54,20 @@ Read the address and display the value it points to.
 # bytesize, don't know
 # the return value
 ----
+
+=====void iAddAddressManually(string address, TVariableType vartype = vtDword);=====
+Add the specified address to the virtual cheat table.
+
+'''parameters :'''
+# the address with format $XXXXXXXXXXXXXXXX
+# variable type. Refer to the TVariableType structure
+----
+
+=====void iGetValue(int index, out String value);=====
+Read the value of the address added to virtual table at the specified index.
+
+'''parameters :'''
+# the index
+# return value
+----
+
