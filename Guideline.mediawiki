@@ -17,7 +17,7 @@ Open a process specified by pid and empty the virtual cheat table
 
 ====Virtual table api====
 
-=====void iResetScripts(String pid);=====
+=====void iResetScripts();=====
 Empty the virtual cheat table
 
 '''parameters :'''
