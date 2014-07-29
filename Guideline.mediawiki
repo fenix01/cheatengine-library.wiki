@@ -17,7 +17,7 @@ Open a process specified by pid and empty the virtual cheat table
 
 ====Virtual table api====
 
-=====void iResetScripts();=====
+=====void iResetTable();=====
 Empty the virtual cheat table
 
 '''parameters :'''
@@ -29,20 +29,24 @@ Add a script to the virtual cheat table
 # the script name
 # the asm script
 ----
-=====void iRemoveScript(int index);=====
-Remove a script from the virtual cheat engine table. Index starts from 0.
+=====void iRemoveRecord(int index);=====
+Remove a script or an address from the virtual cheat engine table. Index starts from 0.
+
+'''parameters :'''
+# the record index
+----
+=====void iActivateRecord(int index, boolean activate);=====
+Set a script or a memory address as active.
+For a script it means : inject / remove the script
+For a memory address it means : freeze / unfreeze
 
 '''parameters :'''
 # the script index
+# put true to activate the record and false to desactivate
 ----
-=====void iActivateScript(int index, boolean activate);=====
-Activate a script by index.
-
-'''parameters :'''
-# the script index
-# put true to activate the script and false to desactivate
+=====void iApplyFreeze();=====
+This function has to be called from a timer to apply freeze to all active addresses from the virtual cheat table. To freeze an address you must add an address to the cheat table, set his value, and call iactivaterecord.
 ----
-
 =====void iProcessAddress(string address, TVariableType vartype, boolean showashexadecimal, boolean showassigned, int bytesize, out String pvalue);=====
 Read the address and display the value it points to.
 
@@ -54,15 +58,13 @@ Read the address and display the value it points to.
 # bytesize, don't know
 # the return value
 ----
-
-=====void iAddAddressManually(string address, TVariableType vartype = vtDword);=====
+=====void iAddAddressManually(string address, TVariableType vartype);=====
 Add the specified address to the virtual cheat table.
 
 '''parameters :'''
 # the address with format $XXXXXXXXXXXXXXXX
 # variable type. Refer to the TVariableType structure
 ----
-
 =====void iGetValue(int index, out String value);=====
 Read the value of the address added to virtual table at the specified index.
 
@@ -70,17 +72,18 @@ Read the value of the address added to virtual table at the specified index.
 # the index
 # return value
 ----
+=====void iSetValue(int index, String value);=====
+Write the value of the address added to virtual table at the specified index.
+
+'''parameters :'''
+# the index
+# value to write
+----
 
 ====Memory scanner api====
 
 =====void IInitMemoryScanner();=====
 Init the memory scanner. Must be called only once.
-
-'''parameters :'''
-----
-
-=====void IDeinitMemoryScanner();=====
-Deinit the memory scanner. Must be called only once.
 
 '''parameters :'''
 ----
