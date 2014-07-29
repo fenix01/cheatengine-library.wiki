@@ -87,26 +87,34 @@ Init the memory scanner. Must be called only once.
 
 '''parameters :'''
 ----
+=====void INewScan();=====
+Start a new scan.
+
+'''parameters :'''
+----
+=====void IConfigScanner(Tscanregionpreference scanWritable, Tscanregionpreference scanExecutable, Tscanregionpreference scanCopyOnWrite);=====
+Configure which memory region to scan. Refer to the Tscanregionpreference structure for more informations.
+
+'''parameters :'''
+# scan memory region with write access
+# scan memory region with execute access
+# scan memory region with copyOnWrite access
+----
+
+=====IFirstScan=====
+coming soon
+----
+
+=====INextScan=====
+coming soon
+----
 
 =====int64 ICountAddressesFound();=====
 Return the count addresses found.
 
 '''parameters :'''
 ----
-
-=====void IRegisterScanDoneCallback(fun : TOnScanDoneCallback);=====
-Take a pointer function in parameter and the callback function is called after a scan done.
-
-'''parameters :'''
-----
-
-=====void IInitializeFoundList();=====
-Initialize the foundlist. Should be called only once and after the OnScanDone callback.
-
-'''parameters :'''
-----
-
-=====void IGetAddress(int index, out String address, out String value);=====
+=====void IGetAddress(Qword index, out String address, out String value);=====
 Read an address from the found list. The foundlist is buffered with pages of 1024 addresses.
 So, when you specify the index, you load a page from index-511, to index+512.
 
@@ -114,6 +122,20 @@ So, when you specify the index, you load a page from index-511, to index+512.
 # the index
 # returned address
 # returned value
+
+=====void IInitFoundList(TVariableType vartype, int varlength, bool hexadecimal, bool signed, bool binaryasdecimal, bool unicode);=====
+Initialize the foundlist. Should be called only once and after the OnScanDone callback.
+
+'''parameters :'''
+----
+=====void IResetValues();=====
+'''parameters :'''
+----
+=====void IRebaseAddressList(int index);=====
+'''parameters :'''
+----
+=====int IGetBinarySize();=====
+'''parameters :'''
 ----
 
 
